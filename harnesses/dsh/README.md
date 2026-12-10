@@ -14,7 +14,7 @@ environment disable telemetry. No `.env` or credential is included.
 After creating a sandbox named `sandbox-demo`, on the host:
 
 ```sh
-asb secret add sandbox-demo deepseek --host api.deepseek.com --header Authorization --scheme bearer
+asb secret add sandbox-demo deepseek --host api.deepseek.com --port 443 --header Authorization --scheme bearer
 asb harness dsh sandbox-demo
 ```
 
