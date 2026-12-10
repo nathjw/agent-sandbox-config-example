@@ -1,6 +1,11 @@
-# Shared by the Web, ACP and headless profiles.
-# Leave provider/model selection to DSH setup; keep account details out of Git.
+# Shared feature restrictions for Web, ACP and headless.
+# Provider/model selection remains in DSH setup; keep account details out of Git.
 - id: otel
   disabled: true
 - id: session-telemetry-otel
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-plugin-manager
+  name: '@deepseek-ai/dsh-plugin-manager/tools'
   disabled: true

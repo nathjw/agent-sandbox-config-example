@@ -1,7 +1,10 @@
 {
   "distro": "ubuntu",
-  "injectGitCredentials": false,
+  "injectGitCredentials": true,
   "globalAgents": {
+    "claude": "claude",
+    "codex": "codex",
+    "opencode": "opencode",
     "dsh": "dsh"
   }
 }

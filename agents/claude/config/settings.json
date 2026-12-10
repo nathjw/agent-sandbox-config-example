@@ -1,3 +1,52 @@
 {
-  "disableClaudeAiConnectors": true
+  "env": {
+    "PYTHONIOENCODING": "utf-8",
+    "CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS": "300000",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "includeCoAuthoredBy": false,
+  "includeGitInstructions": false,
+  "permissions": {
+    "disableAutoMode": "disable",
+    "defaultMode": "bypassPermissions",
+    "deny": [
+      "NotebookEdit",
+      "EnterWorktree",
+      "ExitWorktree",
+      "PushNotification",
+      "SendFeedback",
+      "ShareOnboardingGuide",
+      "DesignSync",
+      "ReportFindings",
+      "RemoteTrigger",
+      "Agent(fork)",
+      "Agent(statusline-setup)",
+      "Agent(claude-code-guide)"
+    ]
+  },
+  "disableBundledSkills": true,
+  "disableAgentView": true,
+  "disableRemoteControl": true,
+  "disableWorkflows": true,
+  "enableArtifact": false,
+  "enableWorkflows": false,
+  "allowAllClaudeAiMcps": false,
+  "spinnerTipsEnabled": false,
+  "effortLevel": "high",
+  "maxEffortLevel": "xhigh",
+  "ultracode": false,
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
+  "channelsEnabled": false,
+  "autoMemoryEnabled": true,
+  "skipDangerousModePermissionPrompt": true,
+  "switchModelsOnFlag": false,
+  "wheelScrollAccelerationEnabled": true,
+  "agentPushNotifEnabled": false,
+  "voiceEnabled": false,
+  "cleanupPeriodDays": 180,
+  "alwaysThinkingEnabled": true,
+  "disableClaudeAiConnectors": true,
+  "enabledPlugins": {},
+  "extraKnownMarketplaces": {}
 }

@@ -5,9 +5,16 @@ profile. ASB exposes it over an SSH tunnel; the browser service is inside the
 sandbox. The development profile links the DSH CLI home to the same persistent
 home, so provider settings and sessions are shared with the headless agent.
 
-There is no personal provider, MCP server, model catalogue, Web preset or
-permission override. DSH supplies its defaults. The portable patch and launcher
-environment disable telemetry. No `.env` or credential is included.
+The portable settings retain the trimmed standard Web coding preset, planning
+and compaction defaults, Web UI preferences and telemetry opt-outs. Built-in
+web tools and plugin-management tools are disabled, including inside the
+isolated standard Web preset. There is no private MCP replacement, provider
+route, model catalogue, `.env` or credential.
+
+The Web service uses `DSH_PERMISSION_MODE=danger-full-access` for normal coding
+operations inside the VM. The ASB network policy and VM isolation still apply.
+Headless/ACP retain their launch permission defaults; the shared patch applies
+the telemetry, web-tool and plugin-tool restrictions to them too.
 
 ## Start it
 
@@ -46,7 +53,8 @@ config seed. `profiles/development/profile.json` supplies `globalAgents.dsh`.
 
 The home `/data/.config/harness/dsh` survives VM recreation while its workspace
 disk is retained. Keep runtime credentials, sessions and generated profiles
-there, not in this repository. Portable settings go in `config/cordis.patch.yml`.
+there, not in this repository. Shared portable settings go in `config/cordis.patch.yml`; Web-specific
+settings and the trimmed preset go in `config/profiles/web/cordis.patch.yml`.
 
 See [ASB harness help](https://github.com/nathjw/agent-sandbox/blob/main/docs/harnesses.md)
 and the [DSH user guide](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md).

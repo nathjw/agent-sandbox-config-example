@@ -9,7 +9,8 @@
   "logFile": "web.log",
   "urlPattern": "dsh web:\\s*(\\S+)",
   "env": {
-    "DSH_TELEMETRY_DISABLED": "1"
+    "DSH_TELEMETRY_DISABLED": "1",
+    "DSH_PERMISSION_MODE": "danger-full-access"
   },
   "workdir": "/data/workspace"
 }

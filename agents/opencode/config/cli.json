@@ -1,1 +1,6 @@
-{}
+{
+  "theme": {
+    "name": "carbonfox",
+    "mode": "dark"
+  }
+}
