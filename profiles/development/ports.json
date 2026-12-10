@@ -1,0 +1,39 @@
+{
+  "hostServices": [],
+  "networkAllow": {
+    "anthropic": [
+      "api.anthropic.com",
+      "claude.ai",
+      "downloads.claude.ai",
+      "platform.claude.com"
+    ],
+    "openai": [
+      "api.openai.com",
+      "auth.openai.com",
+      "chatgpt.com"
+    ],
+    "opencode": [
+      "opencode.ai"
+    ],
+    "deepseek": [
+      "api.deepseek.com"
+    ],
+    "github": [
+      "github.com",
+      "api.github.com",
+      "codeload.github.com",
+      "objects.githubusercontent.com",
+      "raw.githubusercontent.com",
+      "release-assets.githubusercontent.com"
+    ],
+    "node-python": [
+      "registry.npmjs.org",
+      "pypi.org",
+      "files.pythonhosted.org"
+    ],
+    "ubuntu": [
+      "archive.ubuntu.com",
+      "security.ubuntu.com"
+    ]
+  }
+}

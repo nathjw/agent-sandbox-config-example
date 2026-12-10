@@ -1,0 +1,7 @@
+{
+  "name": "dsh",
+  "install": "dsh --version >/dev/null 2>&1 || npm install -g --prefix ~/.local @deepseek-ai/dsh",
+  "run": "DSH_TELEMETRY_DISABLED=1 dsh --profile headless {args}",
+  "health": "dsh --version",
+  "globalConfigHarness": "dsh"
+}

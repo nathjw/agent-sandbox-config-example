@@ -1,0 +1,6 @@
+# Shared by the Web, ACP and headless profiles.
+# Leave provider/model selection to DSH setup; keep account details out of Git.
+- id: otel
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true

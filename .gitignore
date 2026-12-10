@@ -1,0 +1,14 @@
+# Runtime state and credentials never belong in the portable seed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+credentials.json
+.credentials.json
+.claude.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,7 @@
+{
+  "distro": "ubuntu",
+  "injectGitCredentials": false,
+  "globalAgents": {
+    "dsh": "dsh"
+  }
+}
