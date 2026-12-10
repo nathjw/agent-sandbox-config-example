@@ -29,7 +29,8 @@
     "node-python": [
       "registry.npmjs.org",
       "pypi.org",
-      "files.pythonhosted.org"
+      "files.pythonhosted.org",
+      "nodejs.org"
     ],
     "ubuntu": [
       "archive.ubuntu.com",

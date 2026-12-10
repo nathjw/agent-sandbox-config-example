@@ -37,7 +37,7 @@ for a complete task, tests, sync back and cleanup.
 | [harnesses/dsh](harnesses/dsh) | DSH Web service, SSH tunnel, default permissions, telemetry disabled |
 
 The profile allows the listed public model APIs, GitHub downloads, npm, PyPI,
-and Ubuntu package archives. It has no direct-network exceptions, host
+Node.js build headers, and Ubuntu package archives. It has no direct-network exceptions, host
 services or WebSocket grants. It is not a universal allowlist: another model
 provider, container registry or project dependency may need extra entries.
 The main [agent guide](https://github.com/nathjw/agent-sandbox/blob/main/docs/agents.md)
