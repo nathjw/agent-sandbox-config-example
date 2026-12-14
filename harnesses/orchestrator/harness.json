@@ -1,0 +1,36 @@
+{
+  "name": "orchestrator",
+  "hostSchedule": true,
+  "release": {
+    "repository": "nathanw-io/agent-orchestrator",
+    "access": "private",
+    "policy": "stable",
+    "target": "daemon-linux-x64"
+  },
+  "bundle": {
+    "root": "/home/agent/.ao/host",
+    "executable": "resources/daemon/ao",
+    "verify": "{release}/resources/daemon/ao version && {release}/resources/acp-runtime/node/bin/node --version && {release}/resources/tmux/bin/tmux -V"
+  },
+  "serve": "exec /home/agent/.ao/host/current/resources/daemon/ao daemon",
+  "health": "/home/agent/.ao/host/current/resources/daemon/ao status --json | grep -Eq '\"state\"[[:space:]]*:[[:space:]]*\"ready\"'",
+  "port": 3011,
+  "home": "/data/.config/harness/orchestrator",
+  "logFile": "daemon.log",
+  "urlPattern": "Address:\\s*(http://\\S+)",
+  "credentialPattern": "Pairing code:\\s*(\\S+)",
+  "postStart": "for i in 1 2 3 4 5 6 7 8 9 10; do if /home/agent/.ao/host/current/resources/daemon/ao remote-host enable >/dev/null 2>&1; then curl -fsS --max-time 25 -X POST http://127.0.0.1:3001/api/v1/agents/opencode-v2/models/refresh >/dev/null 2>&1 || true; /home/agent/.ao/host/current/resources/daemon/ao remote-host pair && break; fi; sleep 1; done",
+  "killMode": "process",
+  "env": {
+    "AO_DATA_DIR": "/data/.config/harness/orchestrator/data",
+    "AO_RUN_FILE": "/home/agent/.ao/running.json",
+    "AO_PORT": "3001",
+    "OPENCODE_DISABLE_AUTOUPDATE": "1",
+    "OPENCODE_DISABLE_MODELS_FETCH": "1",
+    "DO_NOT_TRACK": "1",
+    "OTEL_SDK_DISABLED": "true",
+    "DSH_TELEMETRY_DISABLED": "1",
+    "AO_DAEMON_UPDATE_MODE": "asb"
+  },
+  "workdir": "/data/workspace"
+}
