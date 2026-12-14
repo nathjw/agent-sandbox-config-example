@@ -1,8 +1,10 @@
 # Agent Sandbox example configuration
 
 A small, portable starting point for [Agent Sandbox](https://github.com/nathjw/agent-sandbox).
-It includes Claude Code, Codex, OpenCode, and a clean DSH browser/headless setup.
-It contains no account credentials, private services or personal agent instructions.
+It includes Claude Code, Codex, OpenCode, DSH Web and headless, and an optional
+[Orchestrator harness](harnesses/orchestrator). Orchestrator requires access to
+private releases or a local daemon bundle. The example contains no account
+credentials or personal agent instructions.
 
 ## Use it
 
@@ -37,6 +39,7 @@ for the full setup, checking the connection, syncing changes and cleanup.
 | [agents/opencode](agents/opencode) | OpenCode with isolated state, LSP, broad in-VM permissions and portable UI defaults |
 | [agents/dsh](agents/dsh) | DSH headless tasks using the harness's shared persistent home |
 | [harnesses/dsh](harnesses/dsh) | DSH Web service, SSH tunnel, trimmed coding preset and telemetry disabled |
+| [harnesses/orchestrator](harnesses/orchestrator) | Orchestrator daemon with desktop pairing over SSH and host-managed updates |
 
 The profile allows the listed public model APIs, GitHub downloads, npm, PyPI,
 Node.js build headers, and Ubuntu package archives. It has no direct-network exceptions, host
