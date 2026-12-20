@@ -44,7 +44,10 @@ for the full setup, checking the connection, syncing changes and cleanup.
 The [development allowlist](profiles/development/ports.json) covers the listed
 model APIs, Claude sites and their subdomains, GitHub CLI and release transfers,
 npm, PyPI, Node.js build headers and Ubuntu package archives. It has no direct
-network exceptions, host services or WebSocket grants. Additional providers,
+network exceptions or host services. It allows secure WebSocket upgrades on
+port 443 only for the Codex Responses paths under
+`chatgpt.com/backend-api/codex/responses` (ChatGPT sign-in) and
+`api.openai.com/v1/responses` (API key). Additional providers,
 container registries or project dependencies may need extra entries.
 The main [agent guide](https://github.com/nathjw/agent-sandbox/blob/main/docs/agents.md)
 explains authentication and transport choices for the optional agents.

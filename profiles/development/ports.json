@@ -1,5 +1,17 @@
 {
   "hostServices": [],
+  "webSocketAllow": [
+    {
+      "host": "chatgpt.com",
+      "port": 443,
+      "pathPrefix": "/backend-api/codex/responses"
+    },
+    {
+      "host": "api.openai.com",
+      "port": 443,
+      "pathPrefix": "/v1/responses"
+    }
+  ],
   "networkAllow": {
     "anthropic": [
       "api.anthropic.com",
