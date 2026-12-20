@@ -9,6 +9,6 @@
     "health": "--help"
   },
   "install": "codex --version >/dev/null 2>&1 || npm install -g --prefix ~/.local @openai/codex",
-  "run": "export CODEX_HOME=\"{agentHome}\"; mkdir -p \"$CODEX_HOME\"; codex {args}",
+  "run": "export CODEX_HOME=\"{agentHome}\" && mkdir -p \"$CODEX_HOME\" && codex -c \"projects={\\\"$PWD\\\"={trust_level=\\\"trusted\\\"}}\" -c 'approval_policy=\"never\"' -c 'sandbox_mode=\"danger-full-access\"' {args}",
   "health": "codex --version"
 }

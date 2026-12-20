@@ -11,10 +11,10 @@ web tools and plugin-management tools are disabled, including inside the
 isolated standard Web preset. There is no private MCP replacement, provider
 route, model catalogue, `.env` or credential.
 
-The Web service uses `DSH_PERMISSION_MODE=danger-full-access` for normal coding
-operations inside the VM. The ASB network policy and VM isolation still apply.
-Headless/ACP retain their launch permission defaults; the shared patch applies
-the telemetry, web-tool and plugin-tool restrictions to them too.
+The Web service and ASB headless agent default to
+`DSH_PERMISSION_MODE=danger-full-access` inside the VM. The ASB network policy
+and VM isolation still apply. ACP retains its own launch policy. All three
+share the telemetry, web-tool and plugin-tool restrictions.
 
 ## Start it
 

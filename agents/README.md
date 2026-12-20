@@ -27,6 +27,25 @@ Codex leaves update checks to ASB. OpenCode keeps its isolated workspace state,
 LSP and CLI theme. Configure your own provider and authentication. Keep private
 model routes, credentials and personal settings out of the public example.
 
+## Workspace trust and permissions
+
+Use `asb run` only with projects you trust. The agent can run project code and
+change files anywhere the guest account can write without asking first. ASB
+still enforces VM isolation and the profile's network policy.
+
+- Claude Code records trust for the launch directory in the workspace agent's
+  local `.claude.json`. It uses `bypassPermissions` with the existing tool denylist.
+- Codex trusts the launch directory for this invocation and uses
+  `approval_policy = "never"` and `sandbox_mode = "danger-full-access"`.
+  Pass later `-c` options to override these defaults.
+- OpenCode's wildcard permission rule allows all actions and resources.
+- DSH headless defaults to `danger-full-access` like DSH Web. Use
+  `--permission-mode workspace-write` to request a narrower headless session.
+
+The workspace launch commands do not grant trust to the parent directory or
+configure sessions started directly by Orchestrator. Start a new agent session
+after `asb config pull` to pick up launcher changes.
+
 ## Software updates
 
 The four CLI manifests declare npm update policies. DSH Web and headless

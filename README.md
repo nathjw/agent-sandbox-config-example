@@ -54,20 +54,23 @@ explains authentication and transport choices for the optional agents.
 
 ## Harness defaults
 
-The guest agents have broad access inside the VM. The ASB hypervisor and
+Only use `asb run` with workspaces you trust. Agents can run project code
+and write files as the guest user without asking. The ASB hypervisor and
 gateway provide isolation and enforce the network policy.
 
-- **Claude Code** enables artifacts without auto-opening them and compacts idle
-  sessions. Ordinary coding runs in `bypassPermissions` mode. The tool denylist
+- **Claude Code** trusts the current workspace on launch, enables artifacts
+  without auto-opening them and compacts idle sessions. Ordinary coding
+  runs in `bypassPermissions` mode. The tool denylist
   limits auxiliary tools and agent types. Connectors, bundled skills, remote
   control, workflows, notifications, voice and suggestions are disabled.
-- **Codex** uses a persistent home and leaves CLI update checks to ASB.
-- **OpenCode** enables LSP and retains the portable CLI theme. Choose your own
-  provider and model.
+- **Codex** trusts the current workspace for the invocation, runs with full
+  access and no approval prompts, and leaves CLI update checks to ASB.
+- **OpenCode** allows all tools, enables LSP and retains the portable CLI theme.
+  Choose your own provider and model.
 - **DSH** disables telemetry, built-in web tools and plugin-management tools.
-  Its Web profile uses the trimmed standard coding preset, including planning,
-  compaction and `danger-full-access` inside the VM. Headless and ACP keep
-  their launch permission policies and share the feature restrictions.
+  Web and headless default to `danger-full-access` inside the VM. Web uses the
+  trimmed standard coding preset with planning and compaction. ACP retains
+  its own launch policy.
 
 Global mappings for Claude, Codex, OpenCode and DSH seed the same portable
 settings for direct CLI/service launches. DSH Web and headless sessions share
