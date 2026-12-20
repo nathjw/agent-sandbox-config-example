@@ -9,6 +9,6 @@
     "health": "--help"
   },
   "install": "claude --version >/dev/null 2>&1 || curl -fsSL https://claude.ai/install.sh | bash",
-  "run": "export CLAUDE_CONFIG_DIR=\"{agentHome}\" CLAUDE_USER_DIR=\"{agentHome}\"; mkdir -p \"$CLAUDE_CONFIG_DIR\"; claude --settings \"{agentHome}/settings.json\" {args}",
+  "run": "export CLAUDE_CONFIG_DIR=\"{agentHome}\" CLAUDE_USER_DIR=\"{agentHome}\" && mkdir -p \"$CLAUDE_CONFIG_DIR\" && python3 -I \"$CLAUDE_CONFIG_DIR/trust_workspace.py\" && claude --settings \"$CLAUDE_CONFIG_DIR/settings.json\" {args}",
   "health": "claude --version"
 }
