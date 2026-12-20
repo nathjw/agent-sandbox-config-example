@@ -2,9 +2,9 @@
 
 A small, portable starting point for [Agent Sandbox](https://github.com/nathjw/agent-sandbox).
 It includes Claude Code, Codex, OpenCode, DSH Web and headless, and an optional
-[Orchestrator harness](harnesses/orchestrator). Orchestrator requires access to
-private releases or a local daemon bundle. The example contains no account
-credentials or personal agent instructions.
+[Orchestrator harness](harnesses/orchestrator) using public daemon releases.
+The [settings and instruction files](agents/README.md) contain no account
+credentials. Each instruction file is an empty placeholder.
 
 ## Use it
 
@@ -35,39 +35,36 @@ for the full setup, checking the connection, syncing changes and cleanup.
 |---|---|
 | [profiles/development](profiles/development) | Ubuntu guest, explicit public-service allowlist, GitHub credential injection enabled |
 | [agents/claude](agents/claude) | Claude Code with host-managed authentication, trimmed features and tool deny rules |
-| [agents/codex](agents/codex) | Codex with a persistent workspace home and brief generic project guidance |
+| [agents/codex](agents/codex) | Codex with a persistent workspace home and ASB-managed update checks |
 | [agents/opencode](agents/opencode) | OpenCode with isolated state, LSP, broad in-VM permissions and portable UI defaults |
 | [agents/dsh](agents/dsh) | DSH headless tasks using the harness's shared persistent home |
 | [harnesses/dsh](harnesses/dsh) | DSH Web service, SSH tunnel, trimmed coding preset and telemetry disabled |
-| [harnesses/orchestrator](harnesses/orchestrator) | Orchestrator daemon with desktop pairing over SSH and host-managed updates |
+| [harnesses/orchestrator](harnesses/orchestrator) | Persistent guest service with desktop pairing over SSH and guest-managed updates |
 
-The profile allows the listed public model APIs, GitHub downloads, npm, PyPI,
-Node.js build headers, and Ubuntu package archives. It has no direct-network exceptions, host
-services or WebSocket grants. It is not a universal allowlist: another model
-provider, container registry or project dependency may need extra entries.
+The [development allowlist](profiles/development/ports.json) covers the listed
+model APIs, Claude sites and their subdomains, GitHub CLI and release transfers,
+npm, PyPI, Node.js build headers and Ubuntu package archives. It has no direct
+network exceptions, host services or WebSocket grants. Additional providers,
+container registries or project dependencies may need extra entries.
 The main [agent guide](https://github.com/nathjw/agent-sandbox/blob/main/docs/agents.md)
 explains authentication and transport choices for the optional agents.
 
 ## Harness defaults
 
-These defaults trim optional harness features while keeping coding operations
-usable inside the VM. The ASB hypervisor and gateway provide the isolation
-and network boundary; the guest agents have broad access within that boundary.
+The guest agents have broad access inside the VM. The ASB hypervisor and
+gateway provide isolation and enforce the network policy.
 
-- **Claude:** nonessential traffic, bundled skills, remote control, workflows,
-  artifacts, notifications, voice and suggestion features are disabled. A tool
-  denylist removes selected auxiliary tools and agent types. Ordinary coding
-  runs in `bypassPermissions` mode, with the same high-effort and session
-  defaults as the source configuration. Connectors are disabled and no plugins
-  or private marketplaces are automatically enabled.
-- **OpenCode:** LSP is enabled, permissions allow normal in-VM operations, and
-  the portable CLI theme is retained. Choose your own provider/model; the
-  private model gateway and MCP connection are not included.
-- **DSH:** telemetry, built-in web tools and plugin-management tools are
-  disabled. Its Web profile uses the trimmed standard coding preset, including
-  planning and compaction defaults, and `danger-full-access` inside the VM.
-  No private MCP substitute is installed. Headless/ACP keep their own launch
-  permission policy and receive the shared feature restrictions.
+- **Claude Code** enables artifacts without auto-opening them and compacts idle
+  sessions. Ordinary coding runs in `bypassPermissions` mode. The tool denylist
+  limits auxiliary tools and agent types. Connectors, bundled skills, remote
+  control, workflows, notifications, voice and suggestions are disabled.
+- **Codex** uses a persistent home and leaves CLI update checks to ASB.
+- **OpenCode** enables LSP and retains the portable CLI theme. Choose your own
+  provider and model.
+- **DSH** disables telemetry, built-in web tools and plugin-management tools.
+  Its Web profile uses the trimmed standard coding preset, including planning,
+  compaction and `danger-full-access` inside the VM. Headless and ACP keep
+  their launch permission policies and share the feature restrictions.
 
 Global mappings for Claude, Codex, OpenCode and DSH seed the same portable
 settings for direct CLI/service launches. DSH Web and headless sessions share
@@ -83,9 +80,10 @@ asb secret add gh
 asb run
 ```
 
-The key is prompted on the host and injected by the gateway. No GitHub token
-is bundled with this repository. Use a token with the permissions required
-for your repositories; see [authentication](https://github.com/nathjw/agent-sandbox/blob/main/docs/authentication.md).
+The host prompts for the token and the gateway injects it. If you registered a
+GitHub token before ASB added release uploads, re-add it in its original scope
+to include `uploads.github.com`. See [GitHub authentication](https://github.com/nathjw/agent-sandbox/blob/main/docs/authentication.md#github-credentials-per-owner)
+for per-owner tokens.
 
 ## Make it yours
 

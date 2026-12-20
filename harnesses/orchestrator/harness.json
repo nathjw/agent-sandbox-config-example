@@ -1,12 +1,7 @@
 {
   "name": "orchestrator",
-  "hostSchedule": true,
-  "release": {
-    "repository": "nathanw-io/agent-orchestrator",
-    "access": "private",
-    "policy": "stable",
-    "target": "daemon-linux-x64"
-  },
+  "guestService": true,
+  "install": "curl -q -fsSL --proto '=https' https://raw.githubusercontent.com/nathjw/agent-orchestrator/main/install-daemon.sh | bash -s -- --public --sandbox",
   "bundle": {
     "root": "/home/agent/.ao/host",
     "executable": "resources/daemon/ao",
@@ -19,7 +14,7 @@
   "logFile": "daemon.log",
   "urlPattern": "Address:\\s*(http://\\S+)",
   "credentialPattern": "Pairing code:\\s*(\\S+)",
-  "postStart": "for i in 1 2 3 4 5 6 7 8 9 10; do if /home/agent/.ao/host/current/resources/daemon/ao remote-host enable >/dev/null 2>&1; then curl -fsS --max-time 25 -X POST http://127.0.0.1:3001/api/v1/agents/opencode-v2/models/refresh >/dev/null 2>&1 || true; /home/agent/.ao/host/current/resources/daemon/ao remote-host pair && break; fi; sleep 1; done",
+  "postStart": "ao=/data/.config/harness/orchestrator/ao; if [ ! -x \"$ao\" ]; then ao=/home/agent/.ao/host/current/resources/daemon/ao; fi; for i in 1 2 3 4 5 6 7 8 9 10; do if \"$ao\" remote-host enable >/dev/null 2>&1; then curl -fsS --max-time 25 -X POST http://127.0.0.1:3001/api/v1/agents/opencode-v2/models/refresh >/dev/null 2>&1 || true; \"$ao\" remote-host pair && break; fi; sleep 1; done",
   "killMode": "process",
   "env": {
     "AO_DATA_DIR": "/data/.config/harness/orchestrator/data",
@@ -29,8 +24,7 @@
     "OPENCODE_DISABLE_MODELS_FETCH": "1",
     "DO_NOT_TRACK": "1",
     "OTEL_SDK_DISABLED": "true",
-    "DSH_TELEMETRY_DISABLED": "1",
-    "AO_DAEMON_UPDATE_MODE": "asb"
+    "DSH_TELEMETRY_DISABLED": "1"
   },
   "workdir": "/data/workspace"
 }

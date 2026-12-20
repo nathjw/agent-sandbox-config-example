@@ -2,7 +2,8 @@
   "env": {
     "PYTHONIOENCODING": "utf-8",
     "CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS": "300000",
-    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+    "CLAUDE_CODE_ARTIFACT": "1",
+    "CLAUDE_CODE_ARTIFACT_AUTO_OPEN": "0"
   },
   "includeCoAuthoredBy": false,
   "includeGitInstructions": false,
@@ -28,7 +29,7 @@
   "disableAgentView": true,
   "disableRemoteControl": true,
   "disableWorkflows": true,
-  "enableArtifact": false,
+  "enableArtifact": true,
   "enableWorkflows": false,
   "allowAllClaudeAiMcps": false,
   "spinnerTipsEnabled": false,
@@ -39,6 +40,7 @@
   "awaySummaryEnabled": false,
   "channelsEnabled": false,
   "autoMemoryEnabled": true,
+  "idleCompaction": true,
   "skipDangerousModePermissionPrompt": true,
   "switchModelsOnFlag": false,
   "wheelScrollAccelerationEnabled": true,

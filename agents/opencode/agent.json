@@ -1,5 +1,13 @@
 {
   "name": "opencode",
+  "software": {
+    "executable": "opencode",
+    "package": "@opencode/cli",
+    "desired": "latest",
+    "probe": "--version",
+    "update": "npm-stage",
+    "health": "--help"
+  },
   "install": "opencode --version >/dev/null 2>&1 || npm install -g --prefix ~/.local @opencode/cli",
   "run": "ocst=\"{agentHome}/opencode-state\"; ocxdg() { XDG_CONFIG_HOME=\"$ocst/config\" XDG_DATA_HOME=\"$ocst/data\" XDG_STATE_HOME=\"$ocst/state\" XDG_CACHE_HOME=\"$ocst/cache\" \"$@\"; }; mkdir -p \"$ocst/config/opencode\" \"$ocst/data/opencode\" \"$ocst/state/opencode\" \"$ocst/cache/opencode\"; ocmig() { d=\"$ocst/$1\"; t=\"$d/opencode\"; for f in \"$d\"/*; do [ -e \"$f\" ] || continue; [ \"$f\" = \"$t\" ] && continue; [ -e \"$t/$(basename \"$f\")\" ] && continue; mv -f \"$f\" \"$t/\" 2>/dev/null; done; }; ocmig config; ocmig data; ocmig state; ocmig cache; ocimport() { p=\"$1\"; t=\"$ocst/$2/opencode\"; if [ -d \"$p\" ] && [ ! -L \"$p\" ] && [ -z \"$(ls -A \"$t\" 2>/dev/null)\" ]; then cp -a \"$p/.\" \"$t/\" 2>/dev/null; fi; }; ocimport \"$HOME/.config/opencode\" config; ocimport \"$HOME/.local/share/opencode\" data; ocimport \"$HOME/.local/state/opencode\" state; cp -f {agentHome}/opencode.json {agentHome}/cli.json {agentHome}/AGENTS.md \"$ocst/config/opencode/\" 2>/dev/null; mkdir -p \"$ocst/config/opencode/plugins\"; cp -rf {agentHome}/plugins/. \"$ocst/config/opencode/plugins/\" 2>/dev/null; ocport() { p=\"$1\"; if [ -f \"$ocst/state/opencode/service.json\" ]; then pid=$(grep -o '\"pid\"[[:space:]]*:[[:space:]]*[0-9]*' \"$ocst/state/opencode/service.json\" | grep -o '[0-9]*$' | head -1); if [ -n \"$pid\" ] && kill -0 \"$pid\" 2>/dev/null; then printf '%s\\n' \"$p\"; return; fi; fi; i=0; while [ \"$i\" -lt 100 ]; do q=$((p + i)); if ! ss -ltnH \"sport = :$q\" 2>/dev/null | grep -q .; then printf '%s\\n' \"$q\"; return; fi; i=$((i + 1)); done; printf '%s\\n' \"$p\"; }; h=$(printf '%s' \"$ocst\" | cksum 2>/dev/null | cut -d' ' -f1); case \"$h\" in ''|*[!0-9]*) h=0;; esac; want=$(ocport $((20000 + h % 10000))); cur=$(grep -o '\"port\"[[:space:]]*:[[:space:]]*[0-9]*' \"$ocst/config/opencode/service.json\" 2>/dev/null | grep -o '[0-9]*$' | head -1); [ \"$cur\" = \"$want\" ] || ocxdg opencode service set port \"$want\" >/dev/null 2>&1; ocxdg opencode {args}; rc=$?; ocxdg opencode service stop >/dev/null 2>&1; exit $rc",
   "health": "opencode --version"

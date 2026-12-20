@@ -1,5 +1,13 @@
 {
   "name": "claude",
+  "software": {
+    "executable": "claude",
+    "package": "@anthropic-ai/claude-code",
+    "desired": "latest",
+    "probe": "--version",
+    "update": "npm-stage",
+    "health": "--help"
+  },
   "install": "claude --version >/dev/null 2>&1 || curl -fsSL https://claude.ai/install.sh | bash",
   "run": "export CLAUDE_CONFIG_DIR=\"{agentHome}\" CLAUDE_USER_DIR=\"{agentHome}\"; mkdir -p \"$CLAUDE_CONFIG_DIR\"; claude --settings \"{agentHome}/settings.json\" {args}",
   "health": "claude --version"
