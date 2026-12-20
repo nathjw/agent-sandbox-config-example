@@ -1,5 +1,14 @@
 {
   "name": "dsh",
+  "software": {
+    "executable": "dsh",
+    "package": "@deepseek-ai/dsh",
+    "desired": "latest",
+    "tested": "0.2.2-rc.5",
+    "probe": "--version",
+    "update": "npm-stage",
+    "health": "--help"
+  },
   "install": "dsh --version >/dev/null 2>&1 || npm install -g --prefix ~/.local @deepseek-ai/dsh",
   "run": "DSH_TELEMETRY_DISABLED=1 dsh --profile headless {args}",
   "health": "dsh --version",

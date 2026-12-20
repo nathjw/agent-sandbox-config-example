@@ -1,36 +1,45 @@
 # Portable agent defaults
 
-These settings are intended for agents running inside ASB's VM boundary.
-They keep normal coding operations available while trimming optional tools,
-remote features and background traffic.
+Each CLI has example settings and an instruction file containing only a
+placeholder. Edit the files in your fork to supply your own defaults.
 
-| Agent | Retained defaults |
-|---|---|
-| Claude | `bypassPermissions` for ordinary coding, the auxiliary-tool denylist, disabled automatic mode, feature switches, nonessential-traffic opt-out, high effort, memory and session-retention settings |
-| Codex | Persistent workspace home and generic guidance to use small experiments and targeted checks |
-| OpenCode | Isolated workspace state, LSP, broad in-VM permissions and the portable CLI theme |
-| DSH | Shared harness home, telemetry/web/plugin-tool restrictions and the trimmed Web preset; see [DSH setup](../harnesses/dsh) |
+| Harness | Settings | Instructions |
+|---|---|---|
+| Claude Code | [settings.json](claude/config/settings.json) | [CLAUDE.md](claude/config/CLAUDE.md) |
+| Codex | [config.toml](codex/config/config.toml) | [AGENTS.md](codex/config/AGENTS.md) |
+| OpenCode | [opencode.json](opencode/config/opencode.json) and [cli.json](opencode/config/cli.json) | [AGENTS.md](opencode/config/AGENTS.md) |
+| DSH Web and headless | [cordis.patch.yml](../harnesses/dsh/config/cordis.patch.yml) and [Web overrides](../harnesses/dsh/config/profiles/web/cordis.patch.yml) | [AGENTS.md](../harnesses/dsh/config/AGENTS.md) |
+| Orchestrator service | [harness.json](../harnesses/orchestrator/harness.json) | [Project template](../harnesses/orchestrator/config/AGENTS.md) |
 
-Claude's denylist removes notebook editing, worktree helpers, push notifications,
-feedback/onboarding helpers, design/reporting/remote-trigger tools, and selected
-auxiliary agent types. Its other switches disable bundled skills, Agent View,
-remote control, workflows, artifacts, channels, voice and prompt suggestions.
-Claude.ai connectors remain disabled, and no plugins or marketplaces are
-automatically enabled. The complete settings are in
-[settings.json](claude/config/settings.json).
+The development profile's `globalAgents` mappings seed the CLI homes used by
+shells and [Orchestrator](../harnesses/orchestrator). Workspace launches use
+separate homes except for [DSH](../harnesses/dsh), which shares one persistent
+home across Web, headless and ACP. Keep DSH settings under `harnesses/dsh/config/`.
+ASB rejects a second seed under `agents/dsh/config/`.
 
-The broad permission modes apply inside the VM. Tool and feature restrictions
-do not prevent an agent with shell access from running equivalent commands;
-ASB's host-enforced isolation and gateway policy remain the security boundary.
-Configure token permissions and allowed destinations for the work you want
-the agent to perform. The profile enables host-managed GitHub injection.
+Claude Code enables artifacts without automatically opening them and uses
+idle compaction. Its tool denylist covers auxiliary agent types, worktree
+helpers, notebook editing, notifications and feedback tools. Claude.ai
+connectors are disabled. Model selection and the compaction window follow
+the chosen model's defaults.
 
-The example leaves model/provider selection to the agent setup. Private model
-routes, MCP credentials, organization-specific connector/skill lists and
-personal status-line scripts are omitted. Claude memory uses its normal agent
-home rather than a forced shared memory directory.
+Codex leaves update checks to ASB. OpenCode keeps its isolated workspace state,
+LSP and CLI theme. Configure your own provider and authentication. Keep private
+model routes, credentials and personal settings out of the public example.
 
-Global mappings also apply these seeds to the CLI homes used by shell/service
-launches. Workspace launches retain their own agent homes; DSH explicitly
-shares its persistent harness home. After pulling changes, start a fresh agent
-session to load them.
+## Software updates
+
+The four CLI manifests declare npm update policies. DSH Web and headless
+share one executable and policy. To check versions in a running sandbox and
+update a selected tool, replace `sandbox-demo` with your sandbox name.
+
+```sh
+asb update sandbox-demo --check
+asb update sandbox-demo --agent codex
+asb update sandbox-demo --harness dsh
+```
+
+ASB stages updates for managed npm installations. The native Claude installer
+has its own update path. See [ASB software updates](https://github.com/nathjw/agent-sandbox/blob/main/docs/agents.md#software-updates)
+for adoption and version pinning. Use `asb config pull` to refresh the settings
+files and start a fresh agent session to load them.

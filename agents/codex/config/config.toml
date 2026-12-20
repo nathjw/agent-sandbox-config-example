@@ -1,0 +1,2 @@
+# ASB manages CLI updates.
+check_for_update_on_startup = false

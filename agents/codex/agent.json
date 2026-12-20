@@ -1,5 +1,13 @@
 {
   "name": "codex",
+  "software": {
+    "executable": "codex",
+    "package": "@openai/codex",
+    "desired": "latest",
+    "probe": "--version",
+    "update": "npm-stage",
+    "health": "--help"
+  },
   "install": "codex --version >/dev/null 2>&1 || npm install -g --prefix ~/.local @openai/codex",
   "run": "export CODEX_HOME=\"{agentHome}\"; mkdir -p \"$CODEX_HOME\"; codex {args}",
   "health": "codex --version"

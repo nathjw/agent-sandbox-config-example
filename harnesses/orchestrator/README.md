@@ -1,15 +1,11 @@
 # Orchestrator
 
-Run the Orchestrator daemon inside your sandbox and connect the desktop client
-through ASB's SSH tunnel. Use an ASB build with managed harness releases and
-host scheduling. Both Windows Hyper-V and Linux KVM use the Linux x64 bundle.
+Run [Agent Orchestrator](https://github.com/nathjw/agent-orchestrator) inside
+the sandbox and connect the desktop app through ASB's SSH tunnel. Use an ASB
+version that supports `guestService`. Both Windows Hyper-V and Linux KVM use
+the Linux x64 daemon in the guest.
 
 ## Start and pair
-
-The default release source is the private `nathanw-io/agent-orchestrator`
-repository. Sign in to GitHub CLI on the **host** with read access to its
-releases. ASB downloads and verifies the bundle on the host, then stages it
-over SSH. The guest needs no release credentials or extra network rules.
 
 After [creating a sandbox](../../README.md#use-it), replace `sandbox-demo`
 with its name and run this on the host.
@@ -18,38 +14,45 @@ with its name and run this on the host.
 asb harness orchestrator sandbox-demo
 ```
 
-In the desktop app, open **Remote hosts**, add the **Address** printed by ASB
-and enter the **Pairing code**. Keep the code and daemon log private. Leave
-the terminal open while connected. Ctrl-C closes the tunnel and leaves the
-daemon running. Run the command again to reopen the tunnel and get a fresh code.
+The guest downloads the public installer from GitHub and installs the latest
+compatible stable release as the `ao-host.service` systemd user service.
+No private repository access is required. The development profile allows the
+installer, release API and asset downloads.
 
-The tunnel forwards the authenticated endpoint on guest port 3011. The daemon
-uses port 3001 internally. Startup also tries to refresh the OpenCode model
-catalog. Service launches use the development profile's [global agent settings](../../agents/README.md).
-Daemon data and pairings live under `/data/.config/harness/orchestrator/data`
-and survive VM recreation when you retain the workspace disk.
+In the desktop app, open **Settings → Remote hosts**, add the **Address**
+printed by ASB and enter the **Pairing code**. Keep the code private. Leave the
+terminal open while connected. Ctrl-C closes the tunnel and leaves the daemon
+running. Run the same command again for a fresh tunnel and code.
+
+## Settings and persistence
+
+[The harness settings](harness.json) define the installer, tunnel on guest
+port 3011, pairing hook and local bundle options. The hook also tries to refresh
+OpenCode's model catalog. The installation, data and pairings live under
+`/data/.config/harness/orchestrator` and survive VM recreation when you retain
+the workspace disk.
+
+Orchestrator launches agents with the profile's [global agent settings](../../agents/README.md).
+The [placeholder](config/AGENTS.md) is a template for a project. The guest
+service does not load it as daemon-wide instructions.
 
 ## Updates and local bundles
 
-The first launch selects the latest stable daemon release. Later launches reuse
-the installed version. ASB registers a host task to check for releases every
-six hours. **Auto-update when idle** is off by default. To inspect the task,
-check for updates or apply one while idle, run the corresponding command.
+Manage stable updates in **Settings → Remote hosts**. The daemon checks for
+updates even when the desktop is closed. Automatic installation when idle is
+off by default.
 
-```sh
-asb update sandbox-demo --schedule status
-asb update sandbox-demo --check
-asb update sandbox-demo --harness orchestrator
-```
+If migrating from host-managed updates, finish any outstanding deployment
+with the previous ASB version first. Launch the new harness when idle. ASB
+retires the old host schedule and switches to the persistent guest service.
 
-If you already have a compatible Linux x64 daemon bundle, you can use it
-without GitHub access, including on first launch.
+To test a local Linux x64 daemon bundle, use a separate development sandbox.
 
 ```sh
 asb harness orchestrator sandbox-demo --bundle /absolute/path/to/bundle.tar.gz
 ```
 
-Local bundles stay pinned. To return to managed releases with host GitHub
-access, run `asb update sandbox-demo --harness orchestrator --stable`.
-See [ASB harness bundles](https://github.com/nathjw/agent-sandbox/blob/main/docs/harness-bundles.md)
-for scheduling, rollback and recovery.
+Local bundles stay pinned and use a separate system service. ASB prevents a
+local bundle from replacing the guest-managed installation. See
+[ASB harness bundles](https://github.com/nathjw/agent-sandbox/blob/main/docs/harness-bundles.md)
+for recovery and rollback.

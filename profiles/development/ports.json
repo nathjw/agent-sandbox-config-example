@@ -4,8 +4,9 @@
     "anthropic": [
       "api.anthropic.com",
       "claude.ai",
-      "downloads.claude.ai",
-      "platform.claude.com"
+      "*.claude.ai",
+      "claude.com",
+      "*.claude.com"
     ],
     "openai": [
       "api.openai.com",
@@ -21,6 +22,8 @@
     "github": [
       "github.com",
       "api.github.com",
+      "cli.github.com",
+      "uploads.github.com",
       "codeload.github.com",
       "objects.githubusercontent.com",
       "raw.githubusercontent.com",
