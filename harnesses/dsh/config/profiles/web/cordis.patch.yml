@@ -1,6 +1,12 @@
 # Your patch layer for this dsh profile, applied after every bundle layer:
 # a top-level YAML array of loader patch entries (id-targeted config
 # overrides, disables, and insert lists; `!!js` expressions allowed).
+# The guest has no desktop Documents folder. DSH appends
+# deepseek-harness/default-workspace on the persistent data disk.
+- id: workspace-controller
+  name: '@deepseek-ai/dsh-api-workspace-controller'
+  config:
+    documentsDirectory: /data
 - id: ui-theme
   name: "@deepseek-ai/dsh-client-ui-theme"
   config:

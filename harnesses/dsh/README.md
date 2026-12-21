@@ -29,7 +29,9 @@ Enter your real DeepSeek API key only at the host secret prompt. Open the local
 URL printed by ASB. In DSH's **Settings → Models**, select DeepSeek, enter
 `sk-asb-placeholder` as the key, and select a model. The gateway replaces the
 placeholder Authorization header with your stored key for `api.deepseek.com`.
-Add `/data/workspace/default` as your project and start a conversation.
+DSH creates its starter workspace at `/data/deepseek-harness/default-workspace`
+on the persistent disk. To work on your ASB project, add
+`/data/workspace/default` as a workspace and start a conversation there.
 
 This requires your own DeepSeek API account/credit. For other providers, add
 their API destinations to the network allowlist and configure corresponding

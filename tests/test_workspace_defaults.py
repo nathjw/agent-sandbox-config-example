@@ -81,6 +81,17 @@ class WorkspaceDefaultsTest(unittest.TestCase):
         self.assertEqual(self.launch("dsh"), ("danger-full-access", ["--profile", "headless"]))
         self.assertEqual(self.launch("dsh", DSH_PERMISSION_MODE="workspace-write")[0], "workspace-write")
 
+    @unittest.skipUnless(shutil.which("dsh"), "requires DSH to compose the Web profile")
+    def test_dsh_web_workspace_without_desktop_documents(self):
+        shutil.copytree(AGENTS.parent / "harnesses/dsh/config", self.home)
+        profile = subprocess.run(
+            ["dsh", "--profile", "web", "--dump-config"], cwd=self.workspace,
+            env={"PATH": os.environ["PATH"], "HOME": str(self.workspace.parent),
+                 "DSH_HOME": str(self.home), "DSH_TELEMETRY_DISABLED": "1"},
+            capture_output=True, text=True, check=True,
+        )
+        self.assertRegex(profile.stdout, r"(?m)^- id: workspace-controller\n(?:  .*\n)*    documentsDirectory: /data$")
+
     def test_opencode_allows_tools(self):
         for manifest in AGENTS.glob("*/agent.json"):
             if json.loads(manifest.read_text())["name"] != "opencode":
